@@ -12,8 +12,6 @@ export const ptBR: Messages = {
     githubStars: "{stars} estrelas no GitHub",
     language: "Idioma",
     mitLicensed: "Licença MIT",
-    iosApp: "App para iOS",
-    androidApp: "App para Android",
     terms: "Termos",
     privacy: "Privacidade",
     security: "Segurança",
@@ -27,10 +25,7 @@ export const ptBR: Messages = {
     downloadForMac: "Baixar para macOS",
     downloadForWindows: "Baixar para Windows",
     downloadForLinux: "Baixar para Linux",
-    downloadForIos: "Baixar para iOS",
-    downloadForAndroid: "Baixar para Android",
     sourceLink: "Roube nosso código (legalmente)",
-    alsoOnPhone: "Também no seu celular:",
     screenshotAlt:
       "V3 Build executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
     endorsementsTitle: "Tolerado por mais de {users} devs",
@@ -82,7 +77,7 @@ export const ptBR: Messages = {
   download: {
     title: "Baixe o V3 Build para macOS, Windows e Linux | V3 Build",
     description:
-      "Baixe o app oficial de desktop do V3 Build para macOS, Windows ou Linux, ou os apps para iOS e Android. t3.codes é o único site oficial de download.",
+      "Baixe o app oficial de desktop do V3 Build para macOS, Windows ou Linux. t3.codes é o único site oficial de download.",
     breadcrumb: "Baixar",
     heading: "Baixar o V3 Build",
     channelLabel: "Canal de versões",
@@ -91,8 +86,6 @@ export const ptBR: Messages = {
     intelNote: "Tem um Mac com Intel? {link}.",
     intelLink: "Baixe a versão x64",
     armNote: "Usa ARM? Baixe o {deb} ou o {appimage} para arm64.",
-    mobile: "Mobile",
-    iphoneIpad: "iPhone e iPad",
     terminal: "Terminal",
     tryOnce: "Ou experimente uma vez sem instalar:",
     allBuilds: "Todas as versões estão na {link}",
