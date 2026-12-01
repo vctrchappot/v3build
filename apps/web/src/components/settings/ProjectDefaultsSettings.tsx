@@ -7,6 +7,7 @@ import {
 import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
+import { ArrowDownIcon, ArrowUpIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 
 import { useClientSettings } from "../../hooks/useSettings";
@@ -23,6 +24,7 @@ import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import { runtimeModeConfig, runtimeModeOptions } from "../chat/runtimeModeConfig";
 import { PULL_REQUEST_MERGE_METHOD_LABELS } from "../pullRequest/pullRequestDetail.logic";
 import { TraitsPicker } from "../chat/TraitsPicker";
+import { Button } from "../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { toastManager } from "../ui/toast";
 import { Switch } from "../ui/switch";
@@ -97,6 +99,7 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
     targets.length > 0 &&
     targets.every((candidate) => candidate.settings.defaultModelSelection === null);
   const mixedFallback = useScopedSettingsMixed(["fallbackModelSelection"]);
+  const mixedFallbackOrder = useScopedSettingsMixed(["fallbackModelOrder"]);
   const fallbackSelection = settings.fallbackModelSelection ?? selection;
   const fallbackEntry = entries.find((entry) => entry.instanceId === fallbackSelection?.instanceId);
   const fallbackModelOptions = getCustomModelOptionsByInstance(
@@ -350,6 +353,147 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
     />
   ) : null;
 
+  const fallbackOrder = settings.fallbackModelOrder;
+  const setFallbackOrder = (next: ReadonlyArray<ModelSelection>) =>
+    updateSettings({ fallbackModelOrder: [...next] });
+  const moveFallback = (index: number, offset: -1 | 1) => {
+    const next = [...fallbackOrder];
+    const [moved] = next.splice(index, 1);
+    if (moved === undefined) return;
+    next.splice(index + offset, 0, moved);
+    setFallbackOrder(next);
+  };
+  const pickFallback = (
+    instanceId: ModelSelection["instanceId"],
+    model: string,
+    replace: number | null,
+  ) => {
+    const reason = modelDisabledReason(instanceId, model);
+    if (reason) {
+      toastManager.add({
+        type: "error",
+        title: gt("Fallback order not saved"),
+        description: reason,
+      });
+      return;
+    }
+    if (
+      fallbackOrder.some(
+        (item, at) => at !== replace && item.instanceId === instanceId && item.model === model,
+      )
+    ) {
+      toastManager.add({ type: "error", title: gt("Model is already in the fallback order") });
+      return;
+    }
+    const next = [...fallbackOrder];
+    const entry = pickModelSelection(
+      replace === null ? null : (next[replace] ?? null),
+      instanceId,
+      model,
+    );
+    if (replace === null) next.push(entry);
+    else next[replace] = entry;
+    setFallbackOrder(next);
+  };
+  const fallbackOrderRow = !isProjectScope ? (
+    <SettingsRow
+      serverScoped
+      settingKeys={["fallbackModelOrder"]}
+      mixed={mixedFallbackOrder}
+      {...searchableSetting("fallback-model-order")}
+      description={gt(
+        "When a thread runs out of usage and switching is turned on, it continues on the first usable model after its current one in this list.",
+      )}
+      resetAction={
+        mixedFallbackOrder || fallbackOrder.length > 0 ? (
+          <SettingResetButton
+            ariaLabel={gt("Reset fallback order to default")}
+            onClick={() => setFallbackOrder([])}
+          />
+        ) : null
+      }
+      control={
+        <div className="flex min-w-0 flex-col items-end gap-1.5">
+          {mixedFallbackOrder ? (
+            <span className="text-sm text-muted-foreground">
+              {gt("Mixed", { $context: "values differ across targets" })}
+            </span>
+          ) : (
+            fallbackOrder.map((item, index) => (
+              <div
+                key={`${item.instanceId}:${item.model}`}
+                className="flex min-w-0 items-center gap-1"
+              >
+                <span className="w-4 text-right text-xs text-muted-foreground tabular-nums">
+                  {index + 1}
+                </span>
+                <ProviderModelPicker
+                  environmentId={representative?.environmentId ?? null}
+                  activeInstanceId={item.instanceId}
+                  model={item.model}
+                  lockedProvider={null}
+                  instanceEntries={entries}
+                  modelOptionsByInstance={getCustomModelOptionsByInstance(
+                    settings,
+                    providers,
+                    item.instanceId,
+                    item.model,
+                  )}
+                  triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
+                  triggerAriaLabel={gt("Fallback model {position}", { position: index + 1 })}
+                  getModelDisabledReason={modelDisabledReason}
+                  onInstanceModelChange={(instanceId, model) =>
+                    pickFallback(instanceId, model, index)
+                  }
+                />
+                <Button
+                  size="icon-xs"
+                  variant="ghost-muted"
+                  disabled={index === 0}
+                  aria-label={gt("Move fallback model up")}
+                  onClick={() => moveFallback(index, -1)}
+                >
+                  <ArrowUpIcon />
+                </Button>
+                <Button
+                  size="icon-xs"
+                  variant="ghost-muted"
+                  disabled={index === fallbackOrder.length - 1}
+                  aria-label={gt("Move fallback model down")}
+                  onClick={() => moveFallback(index, 1)}
+                >
+                  <ArrowDownIcon />
+                </Button>
+                <Button
+                  size="icon-xs"
+                  variant="ghost-destructive"
+                  aria-label={gt("Remove fallback model")}
+                  onClick={() => setFallbackOrder(fallbackOrder.filter((_, at) => at !== index))}
+                >
+                  <XIcon />
+                </Button>
+              </div>
+            ))
+          )}
+          {!mixedFallbackOrder && selection ? (
+            <ProviderModelPicker
+              environmentId={representative?.environmentId ?? null}
+              activeInstanceId={selection.instanceId}
+              model={selection.model}
+              lockedProvider={null}
+              instanceEntries={entries}
+              modelOptionsByInstance={modelOptions}
+              triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
+              triggerLabel={gt("Add model")}
+              getModelDisabledReason={modelDisabledReason}
+              onInstanceModelChange={(instanceId, model) => pickFallback(instanceId, model, null)}
+            />
+          ) : null}
+        </div>
+      }
+    />
+  ) : null;
+
   return (
     <SettingsSection
       id={category === "source-control" ? "source-control-defaults" : "project-defaults"}
@@ -359,12 +503,14 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
         <>
           {modelRow}
           {fallbackRow}
+          {fallbackOrderRow}
           {workspaceRow}
         </>
       ) : category === "general" ? (
         <>
           {modelRow}
           {fallbackRow}
+          {fallbackOrderRow}
           <SettingsRow
             serverScoped
             settingKeys={["defaultRuntimeMode"]}

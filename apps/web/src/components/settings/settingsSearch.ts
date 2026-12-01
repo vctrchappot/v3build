@@ -330,6 +330,14 @@ export const SETTINGS_SEARCH_ITEMS = [
     environmentOnly: true,
   },
   {
+    id: "fallback-model-order",
+    title: msg("Fallback order"),
+    to: "/settings/threads",
+    scope: "environment-defaults",
+    searchTerms: [msg("fallback agent provider usage limit order claude codex continue thread")],
+    environmentOnly: true,
+  },
+  {
     id: "default-permissions",
     title: msg("Permissions"),
     to: "/settings/threads",
@@ -499,6 +507,18 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Resume after usage limits"),
     to: "/settings/threads",
     searchTerms: [msg("usage quota rate limit reset recover continue")],
+  },
+  {
+    id: "switch-model-on-usage-limit",
+    title: msg("Switch model when usage runs out"),
+    to: "/settings/threads",
+    searchTerms: [msg("usage quota rate limit fallback provider continue automatically order")],
+  },
+  {
+    id: "auto-answer-recommended-questions",
+    title: msg("Answer questions automatically"),
+    to: "/settings/threads",
+    searchTerms: [msg("agent question recommended option choice wait five minutes unattended")],
   },
   {
     id: "working-shelf",

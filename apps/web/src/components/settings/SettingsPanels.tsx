@@ -563,6 +563,13 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.snoozeLimitedThreads !== DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads
       ? [gt("Snooze until limits reset")]
       : []),
+    ...(settings.switchModelOnUsageLimit !== DEFAULT_UNIFIED_SETTINGS.switchModelOnUsageLimit
+      ? [gt("Switch model when usage runs out")]
+      : []),
+    ...(settings.autoAnswerRecommendedQuestions !==
+    DEFAULT_UNIFIED_SETTINGS.autoAnswerRecommendedQuestions
+      ? [gt("Answer questions automatically")]
+      : []),
     ...(!Equal.equals(settings.snoozePresets, DEFAULT_UNIFIED_SETTINGS.snoozePresets)
       ? [gt("Snooze options")]
       : []),
@@ -744,6 +751,8 @@ export function useSettingsRestore(onRestored?: () => void) {
       sidebarAutoSettleOnMerge: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleOnMerge,
       autoResumeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads,
       snoozeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads,
+      switchModelOnUsageLimit: DEFAULT_UNIFIED_SETTINGS.switchModelOnUsageLimit,
+      autoAnswerRecommendedQuestions: DEFAULT_UNIFIED_SETTINGS.autoAnswerRecommendedQuestions,
       snoozePresets: DEFAULT_UNIFIED_SETTINGS.snoozePresets,
       responseStreamingMode: DEFAULT_UNIFIED_SETTINGS.responseStreamingMode,
       enableProviderUpdateChecks: DEFAULT_UNIFIED_SETTINGS.enableProviderUpdateChecks,
@@ -2097,6 +2106,45 @@ export function ThreadsSettingsPanel() {
                 updateSettings({ snoozeLimitedThreads: Boolean(checked) })
               }
               aria-label={gt("Snooze until limits reset")}
+            />
+          }
+        />
+        <SettingsRow
+          serverScoped
+          {...setting("switch-model-on-usage-limit")}
+          description={gt(
+            "When a thread runs out of usage, continue it on the next model in your fallback order. Threads that wait for their limit to reset stay as they are.",
+          )}
+          settingKeys={["switchModelOnUsageLimit"]}
+          control={
+            <ScopedSwitch
+              settingKeys={["switchModelOnUsageLimit"]}
+              checked={settings.switchModelOnUsageLimit}
+              onCheckedChange={(checked) =>
+                updateSettings({ switchModelOnUsageLimit: Boolean(checked) })
+              }
+              aria-label={gt("Switch model when usage runs out")}
+            />
+          }
+        />
+      </SettingsSection>
+
+      <SettingsSection id="agent-questions" title={gt("Agent questions")}>
+        <SettingsRow
+          serverScoped
+          {...setting("auto-answer-recommended-questions")}
+          description={gt(
+            "Answer a question with its recommended option after it has waited five minutes, so unattended agents keep going. Questions without a recommended option stay open.",
+          )}
+          settingKeys={["autoAnswerRecommendedQuestions"]}
+          control={
+            <ScopedSwitch
+              settingKeys={["autoAnswerRecommendedQuestions"]}
+              checked={settings.autoAnswerRecommendedQuestions}
+              onCheckedChange={(checked) =>
+                updateSettings({ autoAnswerRecommendedQuestions: Boolean(checked) })
+              }
+              aria-label={gt("Answer questions automatically")}
             />
           }
         />
