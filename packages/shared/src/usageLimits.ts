@@ -64,6 +64,62 @@ export function exhaustedUsageWindow(
   }
 }
 
+/** Whether a provider can take over work on this model right now. */
+function isUsableFallbackSelection(input: {
+  readonly selection: ModelSelection;
+  readonly providers: readonly ServerProvider[];
+  readonly now: number;
+  readonly settings?: ServerSettings | undefined;
+  readonly projectId?: ProjectId | null | undefined;
+}): boolean {
+  const fallback = input.providers.find((entry) => entry.instanceId === input.selection.instanceId);
+  return (
+    fallback?.enabled === true &&
+    fallback.installed &&
+    fallback.auth.status !== "unauthenticated" &&
+    isProviderAvailable(fallback) &&
+    !exhaustedUsageWindow(fallback, input.now, input.selection.model) &&
+    (input.settings === undefined ||
+      resolveProjectProviderInstanceEnabled(
+        input.settings,
+        input.projectId ?? null,
+        fallback.instanceId,
+      ))
+  );
+}
+
+/**
+ * The next usable model after `current` in the fallback order, or null once the order is used
+ * up. It only moves forward, so a chain of limits ends instead of looping.
+ */
+export function nextFallbackSelection(input: {
+  readonly order: readonly ModelSelection[];
+  readonly current: ModelSelection;
+  readonly providers: readonly ServerProvider[];
+  readonly now: number;
+  readonly settings?: ServerSettings | undefined;
+  readonly projectId?: ProjectId | null | undefined;
+}): ModelSelection | null {
+  const exact = input.order.findIndex(
+    (entry) => entry.instanceId === input.current.instanceId && entry.model === input.current.model,
+  );
+  const position =
+    exact >= 0
+      ? exact
+      : input.order.findLastIndex((entry) => entry.instanceId === input.current.instanceId);
+  const candidates =
+    position >= 0
+      ? input.order.slice(position + 1)
+      : input.order.filter((entry) => entry.instanceId !== input.current.instanceId);
+  return (
+    candidates.find(
+      (selection) =>
+        selection.instanceId !== input.current.instanceId &&
+        isUsableFallbackSelection({ ...input, selection }),
+    ) ?? null
+  );
+}
+
 export function resolveNewThreadModelSelection(input: {
   readonly defaultSelection: ModelSelection | null;
   readonly explicitSelection?: ModelSelection | null;
@@ -78,23 +134,16 @@ export function resolveNewThreadModelSelection(input: {
   if (input.explicitSelection || !selection || !input.fallbackSelection) return unchanged;
   const provider = input.providers.find((entry) => entry.instanceId === selection.instanceId);
   const window = exhaustedUsageWindow(provider, input.now, selection.model);
-  const fallback = input.providers.find(
-    (entry) => entry.instanceId === input.fallbackSelection?.instanceId,
-  );
   if (
     !provider ||
     !window ||
-    !fallback?.enabled ||
-    !fallback.installed ||
-    fallback.auth.status === "unauthenticated" ||
-    !isProviderAvailable(fallback) ||
-    exhaustedUsageWindow(fallback, input.now, input.fallbackSelection.model) ||
-    (input.settings &&
-      !resolveProjectProviderInstanceEnabled(
-        input.settings,
-        input.projectId ?? null,
-        fallback.instanceId,
-      ))
+    !isUsableFallbackSelection({
+      selection: input.fallbackSelection,
+      providers: input.providers,
+      now: input.now,
+      settings: input.settings,
+      projectId: input.projectId,
+    })
   )
     return unchanged;
   return {

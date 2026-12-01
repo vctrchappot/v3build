@@ -443,6 +443,10 @@
       "types": "./src/usageLimits.ts",
       "import": "./src/usageLimits.ts"
     },
+    "./questionAutoAnswer": {
+      "types": "./src/questionAutoAnswer.ts",
+      "import": "./src/questionAutoAnswer.ts"
+    },
     "./desktopAppControl": {
       "types": "./src/desktopAppControl.ts",
       "import": "./src/desktopAppControl.ts"

@@ -1480,6 +1480,16 @@ export const ServerSettings = Schema.Struct({
   fallbackModelSelection: Schema.NullOr(ModelSelection).pipe(
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),
+  /** Models a thread moves to, in this order, when its provider runs out of usage. */
+  fallbackModelOrder: Schema.Array(ModelSelection).pipe(
+    Schema.withDecodingDefault(Effect.succeed([])),
+  ),
+  /** Continues a thread on the next model in `fallbackModelOrder` instead of stopping at a usage limit. */
+  switchModelOnUsageLimit: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  /** Picks the option an agent recommended once a multiple-choice question has waited five minutes. */
+  autoAnswerRecommendedQuestions: Schema.Boolean.pipe(
+    Schema.withDecodingDefault(Effect.succeed(false)),
+  ),
   defaultRuntimeMode: RuntimeMode.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_RUNTIME_MODE)),
   ),
@@ -1941,6 +1951,9 @@ export const ServerSettingsPatch = Schema.Struct({
   defaultModelSelection: Schema.optionalKey(Schema.NullOr(ModelSelection)),
   defaultRuntimeMode: Schema.optionalKey(RuntimeMode),
   fallbackModelSelection: Schema.optionalKey(Schema.NullOr(ModelSelection)),
+  fallbackModelOrder: Schema.optionalKey(Schema.Array(ModelSelection)),
+  switchModelOnUsageLimit: Schema.optionalKey(Schema.Boolean),
+  autoAnswerRecommendedQuestions: Schema.optionalKey(Schema.Boolean),
   /** Replaces each project's override set; null removes it. Omitted providerInstances retains its stored value. */
   projectSettingsOverrides: Schema.optionalKey(
     Schema.Record(

@@ -24,6 +24,7 @@ import {
   paceOf,
   paceRemainingPercent,
   usesChatGptSharing,
+  nextFallbackSelection,
   resolveNewThreadModelSelection,
 } from "./usageLimits.ts";
 import { collectLimitNotices } from "./usageLimitsCopy.ts";
@@ -55,6 +56,64 @@ function provider(overrides: Partial<ServerProvider>): ServerProvider {
     ...overrides,
   };
 }
+
+describe("fallback order for a running thread", () => {
+  const claude = { instanceId: ProviderInstanceId.make("claude"), model: "claude-fable-5-1" };
+  const codex = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-6.1-sol" };
+  const grok = { instanceId: ProviderInstanceId.make("grok"), model: "grok-5" };
+  const order = [claude, codex, grok];
+  const limitedUsage = {
+    checkedAt: "2026-09-03T11:00:00.000Z",
+    windows: [{ ...window, usedPercent: 100 }],
+  };
+  const providers = [claude, codex, grok].map((entry) =>
+    provider({
+      instanceId: entry.instanceId,
+      driver: ProviderDriverKind.make(entry.instanceId),
+    }),
+  );
+  const withLimited = (...ids: ReadonlyArray<string>) =>
+    providers.map((entry) =>
+      ids.includes(entry.instanceId) ? { ...entry, usageLimits: limitedUsage } : entry,
+    );
+
+  it("moves to the next provider in the order", () => {
+    expect(nextFallbackSelection({ order, current: claude, providers, now })).toEqual(codex);
+    expect(nextFallbackSelection({ order, current: codex, providers, now })).toEqual(grok);
+  });
+
+  it("skips a provider that is unusable or out of usage itself", () => {
+    expect(
+      nextFallbackSelection({ order, current: claude, providers: withLimited("codex"), now }),
+    ).toEqual(grok);
+    expect(
+      nextFallbackSelection({
+        order,
+        current: claude,
+        providers: providers.map((entry) =>
+          entry.instanceId === "codex" ? { ...entry, installed: false } : entry,
+        ),
+        now,
+      }),
+    ).toEqual(grok);
+  });
+
+  it("ends the chain instead of wrapping around", () => {
+    expect(nextFallbackSelection({ order, current: grok, providers, now })).toBeNull();
+    expect(
+      nextFallbackSelection({ order, current: codex, providers: withLimited("grok"), now }),
+    ).toBeNull();
+  });
+
+  it("starts from the top when the current provider is not in the order", () => {
+    const other = { instanceId: ProviderInstanceId.make("opencode"), model: "x" };
+    expect(nextFallbackSelection({ order, current: other, providers, now })).toEqual(claude);
+  });
+
+  it("returns null for an empty order", () => {
+    expect(nextFallbackSelection({ order: [], current: claude, providers, now })).toBeNull();
+  });
+});
 
 describe("new thread model fallback", () => {
   const selection = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-6.1-sol" };
