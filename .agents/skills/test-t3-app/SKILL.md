@@ -7,8 +7,7 @@ description: Test V3 Build's web and desktop UI through its built-in Browser pan
 
 Use V3 Build's built-in Browser panel for verification. Follow the recovery steps
 below before declaring it unavailable. Do not install or switch to another
-automation system. For native mobile testing, use
-[test-t3-mobile](../test-t3-mobile/SKILL.md).
+automation system.
 
 ## Start the app
 
