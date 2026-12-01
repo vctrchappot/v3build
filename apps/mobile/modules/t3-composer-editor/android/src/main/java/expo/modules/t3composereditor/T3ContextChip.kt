@@ -87,7 +87,7 @@ class T3ContextChip(
   }
 
   companion object {
-    private const val CHIP_FONT_FAMILY = "DMSans-Medium"
+    private const val CHIP_FONT_FAMILY = "Inter-Medium"
 
     // Matches the iOS chips; builds without the bundled font keep the platform medium.
     private fun chipTypeface(): Typeface {
