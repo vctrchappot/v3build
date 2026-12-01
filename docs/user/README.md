@@ -52,6 +52,7 @@ V3 Build is an open-source control plane for coding agents. It gives the coding 
 - [Subagents and delegation](./subagents.md) — Parallel T3-delegated and provider-native subagents.
 - [Context in portable handoffs](./portable-handoffs.md) — How conversation context transfers across provider switches and forks.
 - [Files in question answers](./question-attachments.md) — Attaching files and images when answering agent questions.
+- [Keeping unattended agents moving](./unattended-agents.md) — Answering waiting questions with the recommended option and switching models when usage runs out.
 - [Terminal](./terminal.md) — Integrated host terminals, scrollback limits, custom shells, and fish config.
 
 ### Workspace tools & media
