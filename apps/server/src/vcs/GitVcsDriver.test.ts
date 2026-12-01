@@ -565,7 +565,7 @@ it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
       if (lfs.exitCode !== 0) return ctx.skip("Install git-lfs to run this test.");
       const { git, checkpointRef } = yield* makeCheckpointFixture(driver, cwd);
       yield* git(["lfs", "install", "--local"]);
-      // Last in the config, git-lfs 3.6 trims the space unless T3's own -c entries follow it.
+      // Last in the config, git-lfs 3.6 trims the space unless V3 Build's own -c entries follow it.
       yield* driver.execute({
         operation: "checkpoint-test",
         cwd,

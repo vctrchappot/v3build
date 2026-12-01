@@ -245,15 +245,15 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     "Create\nCreating\nCreated\nT3 threads",
     {
       detail: msg(
-        "{status, select, inProgress {Creating T3 threads} completed {Created T3 threads} failed {Failed to create T3 threads} declined {Declined to create T3 threads} stopped {Stopped creating T3 threads} other {Creating T3 threads}}",
+        "{status, select, inProgress {Creating V3 Build threads} completed {Created V3 Build threads} failed {Failed to create V3 Build threads} declined {Declined to create V3 Build threads} stopped {Stopped creating V3 Build threads} other {Creating V3 Build threads}}",
       ),
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na V3 Build thread",
     {
       detail: msg(
-        "{status, select, inProgress {Starting a T3 thread} completed {Started a T3 thread} failed {Failed to start a T3 thread} declined {Declined to start a T3 thread} stopped {Stopped starting a T3 thread} other {Starting a T3 thread}}",
+        "{status, select, inProgress {Starting a V3 Build thread} completed {Started a V3 Build thread} failed {Failed to start a V3 Build thread} declined {Declined to start a V3 Build thread} stopped {Stopped starting a V3 Build thread} other {Starting a V3 Build thread}}",
       ),
     },
   ],
@@ -261,31 +261,31 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     "List\nListing\nListed\nT3 threads",
     {
       detail: msg(
-        "{status, select, inProgress {Listing T3 threads} completed {Listed T3 threads} failed {Failed to list T3 threads} declined {Declined to list T3 threads} stopped {Stopped listing T3 threads} other {Listing T3 threads}}",
+        "{status, select, inProgress {Listing V3 Build threads} completed {Listed V3 Build threads} failed {Failed to list V3 Build threads} declined {Declined to list V3 Build threads} stopped {Stopped listing V3 Build threads} other {Listing V3 Build threads}}",
       ),
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na V3 Build thread",
     {
       detail: msg(
-        "{status, select, inProgress {Reading a T3 thread} completed {Read a T3 thread} failed {Failed to read a T3 thread} declined {Declined to read a T3 thread} stopped {Stopped reading a T3 thread} other {Reading a T3 thread}}",
+        "{status, select, inProgress {Reading a V3 Build thread} completed {Read a V3 Build thread} failed {Failed to read a V3 Build thread} declined {Declined to read a V3 Build thread} stopped {Stopped reading a V3 Build thread} other {Reading a V3 Build thread}}",
       ),
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a V3 Build thread",
     {
       detail: msg(
-        "{status, select, inProgress {Sending to a T3 thread} completed {Sent to a T3 thread} failed {Failed to send to a T3 thread} declined {Declined to send to a T3 thread} stopped {Stopped sending to a T3 thread} other {Sending to a T3 thread}}",
+        "{status, select, inProgress {Sending to a V3 Build thread} completed {Sent to a V3 Build thread} failed {Failed to send to a V3 Build thread} declined {Declined to send to a V3 Build thread} stopped {Stopped sending to a V3 Build thread} other {Sending to a V3 Build thread}}",
       ),
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a V3 Build thread",
     {
       detail: msg(
-        "{status, select, inProgress {Waiting for a T3 thread} completed {Waited for a T3 thread} failed {Failed to wait for a T3 thread} declined {Declined to wait for a T3 thread} stopped {Stopped waiting for a T3 thread} other {Waiting for a T3 thread}}",
+        "{status, select, inProgress {Waiting for a V3 Build thread} completed {Waited for a V3 Build thread} failed {Failed to wait for a V3 Build thread} declined {Declined to wait for a V3 Build thread} stopped {Stopped waiting for a V3 Build thread} other {Waiting for a V3 Build thread}}",
       ),
     },
   ],
@@ -306,10 +306,10 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na V3 Build thread",
     {
       detail: msg(
-        "{status, select, inProgress {Interrupting a T3 thread} completed {Requested an interrupt of a T3 thread} failed {Failed to interrupt a T3 thread} declined {Declined to interrupt a T3 thread} stopped {Stopped interrupting a T3 thread} other {Interrupting a T3 thread}}",
+        "{status, select, inProgress {Interrupting a V3 Build thread} completed {Requested an interrupt of a V3 Build thread} failed {Failed to interrupt a V3 Build thread} declined {Declined to interrupt a V3 Build thread} stopped {Stopped interrupting a V3 Build thread} other {Interrupting a V3 Build thread}}",
       ),
     },
   ],
@@ -685,7 +685,7 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     "Update\nUpdating\nUpdated\nT3 thread metadata",
     {
       detail: msg(
-        "{status, select, inProgress {Updating T3 thread metadata} completed {Updated T3 thread metadata} failed {Failed to update T3 thread metadata} declined {Declined to update T3 thread metadata} stopped {Stopped updating T3 thread metadata} other {Updating T3 thread metadata}}",
+        "{status, select, inProgress {Updating V3 Build thread metadata} completed {Updated V3 Build thread metadata} failed {Failed to update V3 Build thread metadata} declined {Declined to update V3 Build thread metadata} stopped {Stopped updating V3 Build thread metadata} other {Updating V3 Build thread metadata}}",
       ),
     },
   ],
