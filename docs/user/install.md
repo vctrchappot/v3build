@@ -1,6 +1,6 @@
 # Install V3 Build
 
-V3 Build runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install V3 Build on the machine where your agents will run first.
+V3 Build runs coding agents on your computer (or server) and lets you control them from the desktop app or web app. Install V3 Build on the machine where your agents will run first.
 
 ## Requirements
 
@@ -52,7 +52,7 @@ Download from [GitHub Releases](https://github.com/pingdotgg/t3code/releases) or
 | ----------------------- | ---------------------------------------------------------------- |
 | macOS                   | `brew install --cask t3-code`                                    |
 | Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/t3code` |
-| Debian / Ubuntu         | `sudo apt install ./V3-Build-*.deb`                               |
+| Debian / Ubuntu         | `sudo apt install ./V3-Build-*.deb`                              |
 | Arch Linux              | `yay -S t3code-bin` (or `yay -S t3code-nightly-bin`)             |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
 
@@ -68,13 +68,6 @@ The desktop app bundles `t3` and sets it up on first launch (manage anytime unde
 ### Windows Subsystem for Linux
 
 Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). V3 Build manages its own server runtime inside WSL automatically.
-
-## Mobile app
-
-Install from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
-
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/pingdotgg/t3code/releases?q=android-beta-).
-- If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers
 

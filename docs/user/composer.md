@@ -26,7 +26,6 @@ Attach up to **100 files** per message:
 Files upload to the environment's machine as soon as you attach them, and all uploads must finish before sending. Provider and model limits still apply.
 
 - **Web and desktop**: Drag, paste, or pick files. Reloading before an upload finishes requires re-attaching.
-- **Mobile**: Pick files, share into V3 Build via the system share sheet, or drag images in Android split screen.
 
 See [images and videos](#images-and-videos-in-messages) for previewing and saving media.
 
@@ -39,7 +38,7 @@ Choose your default follow-up behavior in **Settings → Chat → Follow-up beha
 
 Shortcuts while a turn is running:
 
-- **Opposite action**: `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) uses the non-default action. If your send shortcut already requires `Cmd/Ctrl+Enter`, add `Shift`. On mobile, long-press the send button or use `Cmd/Ctrl+Return` on a hardware keyboard.
+- **Opposite action**: `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) uses the non-default action. If your send shortcut already requires `Cmd/Ctrl+Enter`, add `Shift`.
 - **Steer oldest queued message**: `Cmd+Shift+Enter` (macOS) or `Ctrl+Shift+Enter` (Windows/Linux) sends the first queued message as a steer without touching your current draft. Remap `thread.steerQueuedMessage` in **Settings → Keybindings**, or add a rule in your [keybindings file](./keybindings.md#edit-the-configuration-file) to trigger it on `mod+enter` when the composer is empty:
 
 ```json
@@ -53,10 +52,6 @@ Shortcuts while a turn is running:
 - **Edit most recently queued message**: `Option+Up` (macOS) or `Alt+Up` (Windows/Linux) at the start of the composer (`thread.editQueuedMessage`).
 
 Slash commands (such as `/compact` or `/context`) wait for the current turn to finish rather than steering into it. [Goal](#goals) commands are the exception.
-
-## Queue messages offline on mobile
-
-Mobile keeps local copies of draft attachments so you can preview them and queue messages offline. Uploads resume on reconnect, and drafts/queued messages survive app restarts and V3 Connect sign-out (restored when signing back into the same account).
 
 ## Custom models and defaults
 
@@ -78,7 +73,6 @@ Mobile keeps local copies of draft attachments so you can preview them and queue
 ## Quote an assistant response
 
 - **Web and desktop**: Select text in an assistant message and click **Cite in composer**. Click the pencil on the chip to add or edit a comment; click the chip to jump back to the source.
-- **Mobile**: Long-press an assistant response, select text, and tap **Cite**. Tap a quote chip to edit its comment, remove it, or jump to the source message.
 
 Quoted text and comments count toward the message length limit and are preserved across copy/paste and [stashed prompts](#prompt-stash).
 
@@ -112,11 +106,11 @@ On web and desktop, press `Cmd+S` (macOS) or `Ctrl+S` (Windows/Linux) to stash t
 
 ## Voice input
 
-Dictate into the composer with the microphone button or `mod+shift+d` (web and desktop). Audio stays on-device or goes only to an environment/provider you explicitly choose in **Settings → Voice**. See [Voice input](./voice-input.md) for setup, mobile dictation, and microphone priority.
+Dictate into the composer with the microphone button or `mod+shift+d` (web and desktop). Audio stays on-device or goes only to an environment/provider you explicitly choose in **Settings → Voice**. See [Voice input](./voice-input.md) for setup and microphone priority.
 
 ## Queued messages
 
-Queued messages appear at the end of the thread (web/desktop) or above the composer (mobile). From a queued message you can:
+Queued messages appear at the end of the thread. From a queued message you can:
 
 - **Send now**: Injects it immediately into a running turn (or moves a slash command to the front of the queue).
 - **Edit**: Opens the message and its attachments in the composer without losing your existing draft.
@@ -162,7 +156,6 @@ Select any file chip in a draft or sent message to preview it (syntax-highlighte
 Select an image or video attachment or link to preview it.
 
 - **Web and desktop**: Right-click media to save it or copy its path/URL.
-- **Mobile**: Long-press a thumbnail and choose **Save or share**.
 
 File links point to the file on the environment's machine, so moving or deleting the original breaks the preview—save a copy if you need to keep it.
 
@@ -172,4 +165,4 @@ Following an agent's file link to a file outside the workspace opens it read-onl
 
 ## HTML and PDF files in the file viewer
 
-On web and desktop, HTML and PDF files open rendered (HTML previews are sandboxed from your V3 Build session; line-specific HTML links open source view). On mobile, PDFs open in the native iOS viewer or an installed Android viewer.
+HTML and PDF files open rendered (HTML previews are sandboxed from your V3 Build session; line-specific HTML links open source view).

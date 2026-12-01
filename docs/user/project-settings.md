@@ -4,7 +4,7 @@ V3 Build separates **device preferences** (saved locally per browser/device, lik
 
 ## Scope and inheritance
 
-Use the **"Applying settings for …"** selector at the top of Settings (web/desktop) or the header filter (mobile) to choose which **environment(s)** and **project** you are editing:
+Use the **"Applying settings for …"** selector at the top of Settings to choose which **environment(s)** and **project** you are editing:
 
 - **All environments**: Bulk-edits every currently connected environment (offline environments keep their values). Controls show **Mixed** where environments disagree.
 - **Project scope**: Creates a project override for that setting without changing environment defaults. Settings that cannot be overridden appear read-only.
@@ -14,8 +14,8 @@ Use the **"Applying settings for …"** selector at the top of Settings (web/des
 
 ## Pin and archive projects
 
-- **Pin**: Pinned projects sort first in project pickers, the command palette, the sidebar filter, and mobile (`mod+shift+p` on a highlighted row, or **Settings → Projects**).
-- **Archive**: Archive finished projects in **Settings → Projects** (mobile: **Settings → Projects → Organize**). Archived projects leave pickers while keeping their threads, settings, and files; unarchive anytime from Settings.
+- **Pin**: Pinned projects sort first in project pickers, the command palette, and the sidebar filter (`mod+shift+p` on a highlighted row, or **Settings → Projects**).
+- **Archive**: Archive finished projects in **Settings → Projects**. Archived projects leave pickers while keeping their threads, settings, and files; unarchive anytime from Settings.
 - Pinning or archiving a project that exists on multiple machines requires all of those machines to be connected.
 
 ## Project icons and multi-repo projects
@@ -50,7 +50,7 @@ Enable **Settings → Source control & issues → Automatically pull** to fast-f
 
 ## Scheduled tasks and webhooks
 
-Create and manage scheduled tasks in **Settings → Scheduled tasks** (web, desktop, and mobile).
+Create and manage scheduled tasks in **Settings → Scheduled tasks** (web and desktop).
 
 - **Schedules**: Recurring fixed-time schedules use the target environment's time zone. **Once** uses your local time zone (runs on reconnect if offline).
 - **Destination**: Choose **New thread each run**, **One thread (continue conversation)**, or **One thread (fresh session each run)**. Deleting a target thread deletes tasks bound to it; archiving a target thread causes runs to fail (settle it instead).

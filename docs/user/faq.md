@@ -10,7 +10,6 @@ Bring your own: Claude Code, Codex, Cursor, Grok Build, OpenCode, Google Antigra
 
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
 - **Remote-first**: Run `t3 up` on any box and drive it from anywhere.
-- **Native mobile app**: Approve steps, review PRs, and steer threads from iOS and Android.
 - **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
 
 ## Can I use V3 Build with my Claude Code subscription?
@@ -36,10 +35,6 @@ Since v0.1.7, Claude in V3 Build drains your 5-hour limit at the same rate as Cl
 ## How do I use V3 Build remotely?
 
 Your agents run wherever the V3 Build server runs (desktop, server, or VPS). Run `t3 up` on that machine and connect via V3 Connect, LAN, Tailscale, or [app.t3.codes](https://app.t3.codes). See [Remote access](./remote-access.md).
-
-## How do I use V3 Build on my phone?
-
-Install the [iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.t3tools.t3code) app and connect it to your computer with V3 Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does V3 Connect keep disconnecting?
 
@@ -73,7 +68,7 @@ Enable automatic cleanup or run **Delete now** in **Settings → Worktrees → C
 
 ## Is there voice input?
 
-Yes—on-device speech on iOS, Android, and macOS 26+ desktop, or via a paired environment on web/desktop/mobile. See [Voice input](./voice-input.md).
+Yes—on-device speech on macOS 26+ desktop, or via a paired environment on web and desktop. See [Voice input](./voice-input.md).
 
 ## Does it work on Windows, Mac, and Linux?
 

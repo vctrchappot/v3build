@@ -6,7 +6,7 @@ Run Cursor's local agent in V3 Build using your paid Cursor account or `CURSOR_A
 
 - **Node.js 22.13+** on the environment's machine.
 - A **paid Cursor plan** via browser sign-in or `CURSOR_API_KEY`.
-- Open **Settings → Providers → Cursor** and choose **Sign in** (works on remote environments and configured mobile instances too).
+- Open **Settings → Providers → Cursor** and choose **Sign in** (works on remote environments too).
 
 Each Cursor instance keeps its own login separate from your Cursor editor or CLI. A configured `CURSOR_API_KEY` overrides browser sign-in. **Change account** or **Sign out** stops running threads for that instance while keeping history (to revoke a key early, delete it in your Cursor dashboard).
 
